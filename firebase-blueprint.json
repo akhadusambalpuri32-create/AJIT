@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "A lead for a solar installation site survey.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who created the lead." },
+        "name": { "type": "string", "description": "Full name of the lead." },
+        "phone": { "type": "string", "description": "Phone number of the lead." },
+        "address": { "type": "string", "description": "Physical address for the site survey." },
+        "monthlyBill": { "type": "string", "description": "Average monthly electricity bill." },
+        "preferredTime": { "type": "string", "description": "Preferred time for contact." },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Site Survey Done", "Installed"],
+          "description": "Current status of the lead."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when the lead was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp when the lead was last updated." }
+      },
+      "required": ["userId", "name", "phone", "address", "monthlyBill", "status", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Public profile for a user.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "User's email address." },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User's role in the system." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when the profile was created." }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Collection of all solar leads."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Collection of user profile data."
+    }
+  }
+}

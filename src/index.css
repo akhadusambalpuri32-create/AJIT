@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary-blue: #1E3A8A;
+  --color-accent-green: #22C55E;
+  --color-surface: #F8FAFC;
+  --color-ink: #0F172A;
+  
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-ink antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/90 border border-slate-200/80 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] backdrop-blur-sm;
+  }
+  
+  .calc-gradient {
+    background: linear-gradient(135deg, #1E3A8A 0%, #172554 100%);
+  }
+  
+  .badge-green {
+    @apply bg-green-100 text-green-800 border border-green-200 font-bold uppercase tracking-wider;
+  }
+}
+
